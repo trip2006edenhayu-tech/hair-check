@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>毛髪診断</title>
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h2>💇‍♀️ 毛髪診断</h2>
+
+<h3>① 装着期間</h3>
+<button onclick="setPeriod(0)">1ヶ月未満</button>
+<button onclick="setPeriod(5)">1〜3ヶ月</button>
+<button onclick="setPeriod(10)">3〜6ヶ月</button>
+<button onclick="setPeriod(15)">6ヶ月以上</button>
+
+<h3>② 毛質状態</h3>
+<button onclick="setCondition(100)">新品同様</button>
+<button onclick="setCondition(90)">サラサラ</button>
+<button onclick="setCondition(75)">少し乾燥</button>
+<button onclick="setCondition(60)">絡まり</button>
+<button onclick="setCondition(40)">パサつき</button>
+
+<br><br>
+
+<button onclick="calc()">診断する</button>
+
+<div id="result"></div>
+
+<script>
+let period = 0;
+let condition = 0;
+
+function setPeriod(value){
+  period = value;
+}
+
+function setCondition(value){
+  condition = value;
+}
+
+function calc(){
+
+  let score = condition + period;
+  let rank = "";
+
+  if(score >= 110){
+    rank = "SSSランク（最高品質）";
+  }else if(score >= 100){
+    rank = "SSランク（高品質）";
+  }else if(score >= 85){
+    rank = "Sランク（良好）";
+  }else if(score >= 70){
+    rank = "Aランク（平均）";
+  }else{
+    rank = "Cランク（要メンテナンス）";
+  }
+
+  document.getElementById("result").innerHTML =
+    "毛髪維持率：" + score + "%<br>診断結果：" + rank;
+}
+</script>
+
+</body>
+</html>
