@@ -2,82 +2,226 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>毛髪診断</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合うエクステ診断</title>
+
 <style>
-body {
-  font-family: sans-serif;
-  padding: 20px;
+body{
+    font-family: sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    background:#fafafa;
 }
 
-button {
-  margin: 5px;
-  padding: 10px 15px;
-  cursor: pointer;
+h1{
+    text-align:center;
+    color:#333;
 }
 
-#result {
-  margin-top: 20px;
-  font-size: 20px;
-  font-weight: bold;
+button{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#f4f4f4;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e8e8e8;
+}
+
+#result{
+    margin-top:30px;
+    padding:20px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+    line-height:1.8;
+}
+
+.reserve-btn{
+    display:inline-block;
+    padding:15px 25px;
+    background:#d4af37;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    margin:10px;
+    font-weight:bold;
+}
+
+.reserve-btn:hover{
+    opacity:0.9;
 }
 </style>
 </head>
+
 <body>
 
-<h2>💇‍♀️ 毛髪診断</h2>
+<h1>✨あなたに合うエクステ診断✨</h1>
 
-<h3>① 装着期間</h3>
-<button onclick="setPeriod(0)">1ヶ月未満</button>
-<button onclick="setPeriod(5)">1〜3ヶ月</button>
-<button onclick="setPeriod(10)">3〜6ヶ月</button>
-<button onclick="setPeriod(15)">6ヶ月以上</button>
+<h3>エクステ選びで一番重視するものは？</h3>
 
-<h3>② 毛質状態</h3>
-<button onclick="setCondition(100)">新品同様</button>
-<button onclick="setCondition(90)">サラサラ</button>
-<button onclick="setCondition(75)">少し乾燥</button>
-<button onclick="setCondition(60)">絡まり</button>
-<button onclick="setCondition(40)">パサつき</button>
+<button onclick="showResult('wing')">
+毛質・扱いやすさ・持ちの良さ
+</button>
 
-<br><br>
+<button onclick="showResult('royal')">
+価格を抑えて長さ出ししたい
+</button>
 
-<button onclick="calc()">診断する</button>
+<button onclick="showResult('premium')">
+価格と毛質のバランスを重視したい
+</button>
+
+<button onclick="showResult('virgin')">
+最高品質の毛質を求める
+</button>
 
 <div id="result"></div>
 
 <script>
-let period = 0;
-let condition = 0;
 
-function setPeriod(value){
-  period = value;
+function showResult(type){
+
+let result = "";
+
+if(type === "wing"){
+
+result = `
+<h2>💎【無加工毛エクステ】ダブル羽エクステ</h2>
+
+<p>
+毛質・扱いやすさ・持ちの良さを重視する方におすすめ！
+</p>
+
+<ul>
+<li>うねりや広がりがほとんどない</li>
+<li>乾きやすい</li>
+<li>巻きが付きやすく取れにくい</li>
+<li>エクステの中で一番お手入れが簡単</li>
+<li>リペア（付け替え）可能</li>
+</ul>
+
+<p>
+<strong>料金：</strong>1束（2本） ¥650<br>
+<strong>平均予算：</strong>約¥52,000<br>
+<strong>期間限定：</strong>リペア1束 ¥190
+</p>
+`;
+
 }
 
-function setCondition(value){
-  condition = value;
+if(type === "royal"){
+
+result = `
+<h2>✨【ロイヤルレミー】シールエクステ</h2>
+
+<p>
+コスパ重視の方におすすめ！
+</p>
+
+<ul>
+<li>価格を抑えたい</li>
+<li>長さ出しを楽しみたい</li>
+<li>日々アイロンやコテを使用する方向け</li>
+</ul>
+
+<p>
+<strong>料金：</strong>1本 ¥270<br>
+<strong>平均予算：</strong>約¥22,000
+</p>
+`;
+
 }
 
-function calc(){
+if(type === "premium"){
 
-  let score = condition + period;
-  let rank = "";
+result = `
+<h2>👑【プレミアムレミー】シールエクステ</h2>
 
-  if(score >= 110){
-    rank = "SSSランク（最高品質）";
-  }else if(score >= 100){
-    rank = "SSランク（高品質）";
-  }else if(score >= 85){
-    rank = "Sランク（良好）";
-  }else if(score >= 70){
-    rank = "Aランク（平均）";
-  }else{
-    rank = "Cランク（要メンテナンス）";
-  }
+<p>
+価格と毛質のバランスを重視する方におすすめ！
+</p>
 
-  document.getElementById("result").innerHTML =
-    "毛髪維持率：" + score + "%<br>診断結果：" + rank;
+<ul>
+<li>自然な仕上がり</li>
+<li>日本人の髪質に馴染みやすい</li>
+<li>ロイヤルレミーより広がりを抑えたい方向け</li>
+</ul>
+
+<p>
+<strong>料金：</strong>1本 ¥370<br>
+<strong>平均予算：</strong>約¥30,000
+</p>
+`;
+
 }
+
+if(type === "virgin"){
+
+result = `
+<h2>⭐【バージンレミー】シールエクステ</h2>
+
+<p>
+最高品質の毛質を求める方におすすめ！
+</p>
+
+<ul>
+<li>うねりや広がりがほとんどない</li>
+<li>毎日のお手入れがかなり楽</li>
+<li>シールエクステ最高品質</li>
+</ul>
+
+<p>
+<strong>料金：</strong>1本 ¥460<br>
+<strong>平均予算：</strong>約¥36,800
+</p>
+`;
+
+}
+
+result += `
+
+<hr>
+
+<h3>🎨共通の特徴</h3>
+
+<p>
+当店の【無加工毛エクステ】ダブル羽エクステ・シールエクステはどちらも装着したままカラー可能！
+エクステを外さず地毛と一緒にカラーできるため自然な仕上がりを楽しめます！
+</p>
+
+<div style="text-align:center; margin-top:30px;">
+
+<h3>📅 ご予約はこちら</h3>
+
+<a class="reserve-btn"
+href="https://beauty.hotpepper.jp/slnH000357549/coupon/"
+target="_blank">
+エデンメイド天神店
+</a>
+
+<a class="reserve-btn"
+href="https://beauty.hotpepper.jp/slnH000381028/coupon/"
+target="_blank">
+エデン福岡博多店
+</a>
+
+</div>
+
+`;
+
+document.getElementById("result").innerHTML = result;
+
+}
+
 </script>
 
 </body>
 </html>
+
